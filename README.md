@@ -40,7 +40,7 @@ Open <http://localhost:8080>.
 
 ## Shared components
 
-`@icco/react-common` is installed with `@heroicons/react`, `@wrksz/themes`, and
+`@icco/react-common` is installed with `@wrksz/themes`, and
 `jsdom` (needed by the optional XXIIVV ring). Import from the package's component
 subpaths to preserve the server/client boundary.
 
