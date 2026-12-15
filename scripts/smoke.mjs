@@ -51,11 +51,19 @@ try {
     assert.equal(script.getAttribute("nonce"), nonce, "Every script is nonced")
   }
   const again = await fetch(base)
-  assert.notEqual(
-    again.headers.get("content-security-policy"),
-    csp,
-    "Nonce changes per request"
-  )
+  const againNonce = again.headers
+    .get("content-security-policy")
+    ?.match(/script-src [^;]*'nonce-([^']+)'/)?.[1]
+  assert.ok(againNonce, "Second response carries a nonce")
+  assert.notEqual(againNonce, nonce, "Nonce changes per request")
+  for (const path of ["/healthz-extra", "/iconXsvg", "/_next/staticky"]) {
+    const lookalike = await fetch(new URL(path, base))
+    assert.match(
+      lookalike.headers.get("content-security-policy") || "",
+      /nonce-/,
+      `${path} is not excluded from the proxy`
+    )
+  }
   assert.ok(document.querySelector("h1"))
   assert.equal(document.querySelectorAll("main").length, 1)
   assert.ok(document.querySelector('main#main[tabindex="-1"]'))
