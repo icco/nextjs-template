@@ -40,15 +40,22 @@ try {
   assert.equal(home.status, 200)
   assert.equal(home.headers.get("x-powered-by"), null)
   assert.equal(home.headers.get("x-content-type-options"), "nosniff")
-  assert.match(
-    home.headers.get("content-security-policy") || "",
-    /frame-ancestors 'none'/
-  )
-  assert.doesNotMatch(
-    home.headers.get("content-security-policy") || "",
-    /unsafe-eval/
-  )
+  const csp = home.headers.get("content-security-policy") || ""
+  assert.match(csp, /frame-ancestors 'none'/)
+  const scriptSrc = csp.match(/script-src ([^;]+)/)?.[1] || ""
+  assert.doesNotMatch(scriptSrc, /unsafe-inline|unsafe-eval/)
+  const nonce = scriptSrc.match(/'nonce-([^']+)'/)?.[1]
+  assert.ok(nonce, "script-src carries a per-request nonce")
   const document = new JSDOM(await home.text()).window.document
+  for (const script of document.querySelectorAll("script")) {
+    assert.equal(script.getAttribute("nonce"), nonce, "Every script is nonced")
+  }
+  const again = await fetch(base)
+  assert.notEqual(
+    again.headers.get("content-security-policy"),
+    csp,
+    "Nonce changes per request"
+  )
   assert.ok(document.querySelector("h1"))
   assert.equal(document.querySelectorAll("main").length, 1)
   assert.ok(document.querySelector('main#main[tabindex="-1"]'))
