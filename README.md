@@ -106,7 +106,7 @@ or the runtime image.
   HTTP smoke tests. PRs build containers; only main publishes them, after CI passes.
 - Server Components by default, accessible page landmarks, dark-mode-aware
   daisyUI themes, system fonts, and a health endpoint at `/healthz`.
-- CSP allows inline scripts for Next.js hydration and theme initialization; `unsafe-eval` is
+- `src/proxy.ts` sends a per-request nonce CSP with `'strict-dynamic'` and no `'unsafe-inline'` in `script-src`, so every page renders dynamically; `unsafe-eval` is
   development-only. Caddy supplies HTTPS/HSTS at deployment.
 
 Contentlayer2 remains an optional addition for projects that need Markdown/MDX.
