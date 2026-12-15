@@ -56,7 +56,12 @@ try {
     ?.match(/script-src [^;]*'nonce-([^']+)'/)?.[1]
   assert.ok(againNonce, "Second response carries a nonce")
   assert.notEqual(againNonce, nonce, "Nonce changes per request")
-  for (const path of ["/healthz-extra", "/iconXsvg", "/_next/staticky"]) {
+  for (const path of [
+    "/healthz-extra",
+    "/iconXsvg",
+    "/_next/staticky",
+    "/favicon.ico",
+  ]) {
     const lookalike = await fetch(new URL(path, base))
     assert.match(
       lookalike.headers.get("content-security-policy") || "",
