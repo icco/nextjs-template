@@ -11,6 +11,7 @@ cd my-site
 nvm use
 npm install --global pnpm@11.2.2
 export NODE_AUTH_TOKEN="$(gh auth token)"
+printf '%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> ~/.npmrc
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -72,9 +73,7 @@ subpaths to preserve the server/client boundary.
 
 ## GitHub Packages
 
-The committed `.npmrc` sends only the `@icco` scope to GitHub Packages and reads
-credentials from `NODE_AUTH_TOKEN`. Locally, use a GitHub token with
-`read:packages` (the `gh` token must have that scope). Never commit the token.
+The committed `.npmrc` sends only the `@icco` scope to GitHub Packages. The token line belongs in `~/.npmrc`, because a committed one overrides Dependabot's own sign-in. Locally, use a GitHub token with `read:packages` (the `gh` token must have that scope). Never commit the token.
 
 Actions use `GITHUB_TOKEN` with package access. In the `@icco/react-common`
 package settings, grant the new repository **Actions access** with the **Read**
