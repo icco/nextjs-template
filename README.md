@@ -78,9 +78,7 @@ credentials from `NODE_AUTH_TOKEN`. Locally, use a GitHub token with
 
 Actions use `GITHUB_TOKEN` with package access. In the `@icco/react-common`
 package settings, grant the new repository **Actions access** with the **Read**
-role. Add a Dependabot secret named `GH_PACKAGES_TOKEN` with `read:packages` so
-dependency updates can resolve the scoped package. Template-generated repositories
-need their own access and secret configuration.
+role. Dependabot uses the same access and needs no secret. Template-generated repositories need their own access.
 
 Docker installs use a BuildKit secret, also wired into CI:
 
