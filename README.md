@@ -9,7 +9,7 @@ A runnable Next.js template for [icco](https://github.com/icco) projects, based 
 gh repo create icco/my-site --public --template icco/nextjs-template --clone
 cd my-site
 nvm use
-npm install --global pnpm@11.2.2
+npm install --global pnpm@12.31.0
 export NODE_AUTH_TOKEN="$(gh auth token)"
 printf '%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> ~/.npmrc
 pnpm install --frozen-lockfile
