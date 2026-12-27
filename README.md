@@ -101,6 +101,7 @@ or the runtime image.
 - **go-template:** Conventional PR titles and documented project initialization.
 - CI checks a frozen lockfile, lint, types, formatting, a production build, and
   HTTP smoke tests. PRs build containers; only main publishes them, after CI passes.
+- A daily job runs [semantic-release](https://semantic-release.gitbook.io): any commit since the last tag cuts a release, with a GitHub release, `CHANGELOG.md` and the version in `package.json`.
 - Server Components by default, accessible page landmarks, dark-mode-aware
   daisyUI themes, system fonts, and a health endpoint at `/healthz`.
 - `src/proxy.ts` sends a per-request nonce CSP with `'strict-dynamic'` and no `'unsafe-inline'` in `script-src`, so every page renders dynamically; `unsafe-eval` is
