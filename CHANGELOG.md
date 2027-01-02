@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/icco/nextjs-template/compare/v1.0.0...v1.0.1) (2027-01-02)
+
+### Miscellaneous Chores
+
+* **deps:** bump minimatch from 11.0.23 to 11.0.31 ([#32](https://github.com/icco/nextjs-template/issues/32)) ([3e44dbf](https://github.com/icco/nextjs-template/commit/3e44dbfcdd01beda0ce00a8250c6e5baa9aa83dd))
+
 ## 1.0.0 (2026-12-28)
 
 ### Features

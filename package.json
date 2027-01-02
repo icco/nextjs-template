@@ -1,6 +1,6 @@
 {
   "name": "nextjs-template",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Next.js starter for icco projects.",
   "private": true,
   "type": "module",
